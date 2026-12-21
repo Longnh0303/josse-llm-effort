@@ -1,0 +1,40 @@
+{
+  "n": 2500,
+  "mar_random": 26670.743592,
+  "sa": {
+    "Rolling median": 0.4308505142483843,
+    "kNN (top-10)": 0.452116602988787,
+    "ATLM": 0.45262053452814544,
+    "Deterministic (g\u1ed9p)": 0.4715289237534941,
+    "LLM-only": 0.3336000423576042,
+    "Ensemble": 0.4783675632851293
+  },
+  "dsa_obs": 0.02574702875698387,
+  "dsa_ci95": [
+    0.014590740265878203,
+    0.040048311355492985
+  ],
+  "wilcoxon_W": 1324600.0,
+  "wilcoxon_p": 3.889781643436909e-11,
+  "a12": 0.564,
+  "trimmed": {
+    "threshold": 66749.99999999919,
+    "n": 2375,
+    "sa_atlm": 0.3517723208626975,
+    "sa_ensemble": 0.40087037230424094,
+    "dsa": 0.049098051441543444,
+    "mar_reduction_full": 0.04703689192065197,
+    "mar_reduction_trimmed": 0.0757419854500595,
+    "tail_n": 125,
+    "tail_ensemble_better": 0.592
+  },
+  "no_calibration": {
+    "w": 0.7,
+    "sa_ensemble": 0.4770265613439406,
+    "dsa": 0.02440602681579518
+  },
+  "source": "data/predictions_2500.csv",
+  "fusion_meta": "data/fusion_meta_2500.json",
+  "n_boot": 10000,
+  "seed": 42
+}

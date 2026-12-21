@@ -1,0 +1,26 @@
+{
+  "source": "data/predictions_val.csv",
+  "n": 400,
+  "n_boot": 2000,
+  "seed": 0,
+  "w_full_sample": 0.8,
+  "freq": {
+    "0.45": 1,
+    "0.50": 4,
+    "0.55": 12,
+    "0.60": 13,
+    "0.65": 68,
+    "0.70": 153,
+    "0.75": 377,
+    "0.80": 552,
+    "0.85": 393,
+    "0.90": 315,
+    "0.95": 64,
+    "1.00": 48
+  },
+  "interval90": [
+    0.7,
+    0.95
+  ],
+  "note": "chan doan \u2014 w da khoa KHONG doi theo ket qua nay"
+}

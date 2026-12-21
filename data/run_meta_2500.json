@@ -1,0 +1,31 @@
+{
+  "seed": 42,
+  "n_eval": 2500,
+  "n_test": 2500,
+  "dry_run": false,
+  "split": "test",
+  "mode": "absolute",
+  "det_source": "data/step1_deterministic_2500.csv",
+  "prompt_style": "absolute",
+  "llm_model": "deepseek-v4-pro",
+  "llm_base_url": "https://api.deepseek.com",
+  "thinking": {
+    "type": "disabled"
+  },
+  "temperature": 0.0,
+  "max_tokens": 64,
+  "n_workers": 8,
+  "det_combine": "geomean",
+  "corpus_chars": 1330,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "half_life_days": 180.0,
+  "top_k": 10,
+  "knn_aggregator": "median",
+  "n_err": 0,
+  "n_parse_err": 0,
+  "n_network_err": 0,
+  "tokens_in": 4431673,
+  "tokens_out": 4881,
+  "runtime_s": 244.2,
+  "run_date": "2026-09-12T17:09:00"
+}

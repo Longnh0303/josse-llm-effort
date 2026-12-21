@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "n_test": 400,
+  "half_life_days": 180.0,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "min_level": 10,
+  "min_pool": 30,
+  "top_k": 10,
+  "knn_aggregator": "median",
+  "leakage_violations": 0,
+  "sa": {
+    "ATLM": 0.4360534103835858,
+    "kNN (top-10)": 0.4607617030340535
+  },
+  "runtime_s": 69.9,
+  "run_date": "2026-09-05T14:05:04"
+}

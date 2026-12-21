@@ -1,0 +1,31 @@
+{
+  "split": "validation (seed 43)",
+  "n": 400,
+  "variants": {
+    "seconds": {
+      "sa": 0.299387186005154,
+      "n_distinct": 53,
+      "n_ok": 400,
+      "median_pred": 3600.0
+    },
+    "person-seconds": {
+      "sa": 0.3322970997839576,
+      "n_distinct": 45,
+      "n_ok": 400,
+      "median_pred": 5100.0
+    },
+    "time spent, in seconds": {
+      "sa": 0.27261723558970596,
+      "n_distinct": 52,
+      "n_ok": 400,
+      "median_pred": 5400.0
+    },
+    "minutes (chia 60)": {
+      "sa": 0.44964962535776853,
+      "n_distinct": 32,
+      "n_ok": 400,
+      "median_pred": 3600.0
+    }
+  },
+  "sa_range": 0.17703238976806257
+}

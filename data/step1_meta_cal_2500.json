@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "split": "val",
+  "n_eval": 2500,
+  "n_test": 2500,
+  "half_life_days": 180.0,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "min_level": 10,
+  "min_pool": 30,
+  "top_k": 10,
+  "knn_aggregator": "median",
+  "leakage_violations": 0,
+  "sa": {
+    "ATLM": 0.47382524059266207,
+    "kNN (top-10)": 0.46664449631253246
+  },
+  "runtime_s": 311.7,
+  "run_date": "2026-09-11T13:57:21"
+}

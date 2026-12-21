@@ -1,0 +1,31 @@
+{
+  "source": "data/predictions_2500.csv (w, c da khoa tu data/fusion_meta_2500.json)",
+  "n_subsamples": 2000,
+  "subsample_size": 400,
+  "seed": 1,
+  "dsa_full_2500": 0.02574702875698387,
+  "sub_mean": 0.02740902581650196,
+  "sub_ci95": [
+    0.002771243942381651,
+    0.06191223028312828
+  ],
+  "sub_ci95_width": 0.05914098634074663,
+  "width_over_effect": 2.2970023803117345,
+  "n400_run_dsa": 0.010908017964624261,
+  "n400_run_percentile": 11.200000000000001,
+  "share_dsa_le_0": 0.0125,
+  "no_calibration": {
+    "n400": {
+      "w": 0.8,
+      "dsa_with_c": 0.01090801796462427,
+      "dsa_without_c": 0.0011407100691637555,
+      "share_lost_without_c": 0.89542462499941
+    },
+    "n2500": {
+      "w": 0.7,
+      "dsa_with_c": 0.02574702875698389,
+      "dsa_without_c": 0.02440602681579518,
+      "share_lost_without_c": 0.052083755133297216
+    }
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "spec": "additional-runs",
+  "run_date": "2026-12-21",
+  "n": 2500,
+  "n_boot": 10000,
+  "seed": 42,
+  "mar_p0_eval": 26670.743592,
+  "check_1209": {
+    "note": "chi de kiem tra ma; so cua luot 12/09, KHONG phai ket qua moi",
+    "w": 0.7,
+    "c": 0.9525411831941542,
+    "sa_llm": 0.3336000423576042,
+    "sa_llm_ci95": [
+      0.23241808152753202,
+      0.42071374371736886
+    ],
+    "mdar_llm": 3600.0,
+    "n_distinct_llm": 115,
+    "sa_det": 0.4715289237534941,
+    "sa_ens": 0.4783675632851293,
+    "mdar_ens": 2672.770988351396,
+    "ens_minus_det": {
+      "obs": 0.0068386395316352155,
+      "ci95_task": [
+        0.0021182946335041863,
+        0.012043994157857563
+      ],
+      "ci95_project": [
+        0.002749612025945883,
+        0.011944320820122716
+      ],
+      "n_projects": 208,
+      "wilcoxon_W": 1392892.0,
+      "wilcoxon_p": 2.40266113976204e-06,
+      "a12": 0.5404,
+      "share_better": 0.5404
+    },
+    "err_corr_llm_det": {
+      "pearson": 0.7063382415625938,
+      "spearman": 0.6908790496509288
+    }
+  },
+  "runs": {
+    "E2_deepseek-v4-pro_noexemplar": {
+      "sa_llm": 0.1753193260574315,
+      "sa_llm_ci95": [
+        -0.05344216949941587,
+        0.32803936660057015
+      ],
+      "mdar_llm": 3400.0,
+      "n_distinct_llm": 49,
+      "sa_det": 0.4715289237534941,
+      "sa_ens": 0.4736478012285914,
+      "mdar_ens": 2784.638250428145,
+      "ens_minus_det": {
+        "obs": 0.002118877475097314,
+        "ci95_task": [
+          -0.0010165900417624246,
+          0.0055262838741042
+        ],
+        "ci95_project": [
+          -0.001426374982230591,
+          0.006787269159337749
+        ],
+        "n_projects": 208,
+        "wilcoxon_W": 1478093.0,
+        "wilcoxon_p": 0.01848439888433083,
+        "a12": 0.5036,
+        "share_better": 0.5036
+      },
+      "err_corr_llm_det": {
+        "pearson": 0.3285481963042049,
+        "spearman": 0.3219745116790223
+      },
+      "fusion": {
+        "w": 0.9,
+        "log_c": 0.20929493118349254,
+        "c": 1.232808538599277,
+        "n_fit": 2500,
+        "loo_mae_log": {
+          "0.0": 1.776388828857115,
+          "0.05": 1.7006331178723093,
+          "0.1": 1.6265521700229195,
+          "0.15": 1.5535560993730377,
+          "0.2": 1.4817280234933075,
+          "0.25": 1.4109499560392373,
+          "0.3": 1.3422670293948107,
+          "0.35": 1.2754615008739945,
+          "0.4": 1.2104623684951847,
+          "0.45": 1.1475953784912112,
+          "0.5": 1.0878363268771445,
+          "0.55": 1.0319482597430556,
+          "0.6": 0.9808692991429993,
+          "0.65": 0.934782654720314,
+          "0.7": 0.8952226782073359,
+          "0.75": 0.8618093679338475,
+          "0.8": 0.8347774195088061,
+          "0.85": 0.8163627560219837,
+          "0.9": 0.8066080770019303,
+          "0.95": 0.8080466277180783,
+          "1.0": 0.819592040754343
+        },
+        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+      },
+      "model": "deepseek-v4-pro",
+      "run_date": {
+        "eval": "2026-12-02T20:13:10",
+        "cal": "2026-12-02T19:22:29"
+      },
+      "n_err": {
+        "eval": 0,
+        "cal": 0
+      },
+      "sources": {
+        "eval": "data/predictions_2500_deepseek-v4-pro_noexemplar.csv",
+        "cal": "data/predictions_2500_deepseek-v4-pro_noexemplar_cal.csv"
+      }
+    },
+    "E3_gpt-4.1_main": {
+      "sa_llm": 0.44136000750766025,
+      "sa_llm_ci95": [
+        0.3567377475471385,
+        0.5117022319638065
+      ],
+      "mdar_llm": 3000.0,
+      "n_distinct_llm": 143,
+      "sa_det": 0.4715289237534941,
+      "sa_ens": 0.4878032296734143,
+      "mdar_ens": 2602.300013968393,
+      "ens_minus_det": {
+        "obs": 0.016274305919920184,
+        "ci95_task": [
+          0.007093964717681256,
+          0.026145873172197045
+        ],
+        "ci95_project": [
+          0.007454977323483023,
+          0.02679937344991732
+        ],
+        "n_projects": 208,
+        "wilcoxon_W": 1344011.0,
+        "wilcoxon_p": 1.2755694246794328e-09,
+        "a12": 0.5528,
+        "share_better": 0.5528
+      },
+      "err_corr_llm_det": {
+        "pearson": 0.7696916200398293,
+        "spearman": 0.7541714922969306
+      },
+      "fusion": {
+        "w": 0.5,
+        "log_c": 0.02491149437507583,
+        "c": 1.0252243783845967,
+        "n_fit": 2500,
+        "loo_mae_log": {
+          "0.0": 0.8259988094576225,
+          "0.05": 0.8173917790741411,
+          "0.1": 0.8094023024209976,
+          "0.15": 0.8021183232723305,
+          "0.2": 0.795661516929263,
+          "0.25": 0.7901989307273533,
+          "0.3": 0.7856166195718226,
+          "0.35": 0.7818016620215218,
+          "0.4": 0.7789617341646793,
+          "0.45": 0.7773516400891289,
+          "0.5": 0.7768664522786008,
+          "0.55": 0.777165563478891,
+          "0.6": 0.7782417950257048,
+          "0.65": 0.7804354656654776,
+          "0.7": 0.7837389577038427,
+          "0.75": 0.7878309400182417,
+          "0.8": 0.7926436603544736,
+          "0.85": 0.7981576304984659,
+          "0.9": 0.8045486038774862,
+          "0.95": 0.8116691194712161,
+          "1.0": 0.819592040754343
+        },
+        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+      },
+      "model": "gpt-4.1",
+      "run_date": {
+        "eval": "2026-12-02T18:03:16",
+        "cal": "2026-12-02T17:14:07"
+      },
+      "n_err": {
+        "eval": 0,
+        "cal": 0
+      },
+      "sources": {
+        "eval": "data/predictions_2500_gpt-4.1_main.csv",
+        "cal": "data/predictions_2500_gpt-4.1_main_cal.csv"
+      }
+    },
+    "E3_claude-sonnet-5_main": {
+      "sa_llm": 0.4919097792209767,
+      "sa_llm_ci95": [
+        0.43125292935357606,
+        0.5476143177436082
+      ],
+      "mdar_llm": 2400.0,
+      "n_distinct_llm": 65,
+      "sa_det": 0.4715289237534941,
+      "sa_ens": 0.49563127888757474,
+      "mdar_ens": 2523.212974897686,
+      "ens_minus_det": {
+        "obs": 0.024102355134080655,
+        "ci95_task": [
+          0.014823497739397626,
+          0.034944282856550456
+        ],
+        "ci95_project": [
+          0.014765806485237688,
+          0.0359945750055408
+        ],
+        "n_projects": 208,
+        "wilcoxon_W": 1309542.0,
+        "wilcoxon_p": 2.1346812801700637e-12,
+        "a12": 0.564,
+        "share_better": 0.564
+      },
+      "err_corr_llm_det": {
+        "pearson": 0.7861159059446983,
+        "spearman": 0.774663431877266
+      },
+      "fusion": {
+        "w": 0.4,
+        "log_c": 0.024917048730545236,
+        "c": 1.0252300728610448,
+        "n_fit": 2500,
+        "loo_mae_log": {
+          "0.0": 0.7930249018244449,
+          "0.05": 0.786965828132524,
+          "0.1": 0.7818286583304476,
+          "0.15": 0.7773606615906301,
+          "0.2": 0.7736041669028025,
+          "0.25": 0.7706465999444208,
+          "0.3": 0.7683252113900061,
+          "0.35": 0.7666054818392058,
+          "0.4": 0.765785343132904,
+          "0.45": 0.7658728525944287,
+          "0.5": 0.7668023936636343,
+          "0.55": 0.7683253667011325,
+          "0.6": 0.7706125257719557,
+          "0.65": 0.7739187675910559,
+          "0.7": 0.7782454934520419,
+          "0.75": 0.7834493945025853,
+          "0.8": 0.7891993793315417,
+          "0.85": 0.7956280076213479,
+          "0.9": 0.8029220608354151,
+          "0.95": 0.8108949611038666,
+          "1.0": 0.819592040754343
+        },
+        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+      },
+      "model": "claude-sonnet-5",
+      "run_date": {
+        "eval": "2026-12-21T15:25:24",
+        "cal": "2026-12-21T14:40:14"
+      },
+      "n_err": {
+        "eval": 0,
+        "cal": 0
+      },
+      "sources": {
+        "eval": "data/predictions_2500_claude-sonnet-5_main.csv",
+        "cal": "data/predictions_2500_claude-sonnet-5_main_cal.csv"
+      }
+    },
+    "E3_gemini-3.6-flash_main": {
+      "sa_llm": 0.453582238915478,
+      "sa_llm_ci95": [
+        0.3817598640993124,
+        0.5171453076883546
+      ],
+      "mdar_llm": 3000.0,
+      "n_distinct_llm": 101,
+      "sa_det": 0.4715289237534941,
+      "sa_ens": 0.4986298185011778,
+      "mdar_ens": 2489.634936154875,
+      "ens_minus_det": {
+        "obs": 0.027100894747683735,
+        "ci95_task": [
+          0.016560013461156594,
+          0.039548095132208375
+        ],
+        "ci95_project": [
+          0.015308924891920274,
+          0.040134076943814836
+        ],
+        "n_projects": 208,
+        "wilcoxon_W": 1309411.0,
+        "wilcoxon_p": 2.0798924636132318e-12,
+        "a12": 0.574,
+        "share_better": 0.574
+      },
+      "err_corr_llm_det": {
+        "pearson": 0.765828764361284,
+        "spearman": 0.7461525716564834
+      },
+      "fusion": {
+        "w": 0.45,
+        "log_c": -0.004301506195020138,
+        "c": 0.9957077320319091,
+        "n_fit": 2500,
+        "loo_mae_log": {
+          "0.0": 0.8082473175507288,
+          "0.05": 0.8013773154405901,
+          "0.1": 0.7961090834852274,
+          "0.15": 0.7914007254276965,
+          "0.2": 0.786811157841917,
+          "0.25": 0.7829615995535578,
+          "0.3": 0.7796024696667182,
+          "0.35": 0.7771499253102544,
+          "0.4": 0.7755392539316485,
+          "0.45": 0.775030831079187,
+          "0.5": 0.7751919363407895,
+          "0.55": 0.7760993693164026,
+          "0.6": 0.7778412645382335,
+          "0.65": 0.7802879578161258,
+          "0.7": 0.7834844654365799,
+          "0.75": 0.7872630332437659,
+          "0.8": 0.7917720077141183,
+          "0.85": 0.7972402113568007,
+          "0.9": 0.803748273880279,
+          "0.95": 0.8112888023463345,
+          "1.0": 0.819592040754343
+        },
+        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+      },
+      "model": "gemini-3.6-flash",
+      "run_date": {
+        "eval": "2026-12-21T17:59:55",
+        "cal": "2026-12-21T16:58:18"
+      },
+      "n_err": {
+        "eval": 0,
+        "cal": 0
+      },
+      "sources": {
+        "eval": "data/predictions_2500_gemini-3.6-flash_main.csv",
+        "cal": "data/predictions_2500_gemini-3.6-flash_main_cal.csv"
+      }
+    },
+    "E4_deepseek-v4-pro_run2_main": {
+      "sa_llm": 0.33972144648857006,
+      "sa_llm_ci95": [
+        0.24507728333880277,
+        0.4231509577135954
+      ],
+      "mdar_llm": 3600.0,
+      "n_distinct_llm": 116,
+      "sa_det": 0.4715289237534941,
+      "sa_ens": 0.47925651919275625,
+      "mdar_ens": 2645.2797023505345,
+      "ens_minus_det": {
+        "obs": 0.007727595439262158,
+        "ci95_task": [
+          0.0028915417500496032,
+          0.013018845771931995
+        ],
+        "ci95_project": [
+          0.00336630697403538,
+          0.01317833094876908
+        ],
+        "n_projects": 208,
+        "wilcoxon_W": 1384540.0,
+        "wilcoxon_p": 7.513085080320555e-07,
+        "a12": 0.5428,
+        "share_better": 0.5428
+      },
+      "err_corr_llm_det": {
+        "pearson": 0.7002112820862642,
+        "spearman": 0.6796889995224882
+      },
+      "fusion": {
+        "w": 0.7,
+        "log_c": -0.048621935966727814,
+        "c": 0.9525411831941542,
+        "source": "data/fusion_meta_2500.json (khoa, khong co cal luot 2)"
+      },
+      "model": "deepseek-v4-pro",
+      "run_date": {
+        "eval": "2026-12-02T21:07:34"
+      },
+      "n_err": {
+        "eval": 0
+      },
+      "sources": {
+        "eval": "data/predictions_2500_deepseek-v4-pro-run2_main.csv",
+        "cal": null
+      },
+      "identical_to_1209": {
+        "n": 1951,
+        "share": 0.7804
+      },
+      "log_ratio_run2_vs_1209": {
+        "median_abs": 0.0,
+        "share_within_factor_2": 0.88
+      }
+    }
+  },
+  "E1a_title_recall": {
+    "n": 2500,
+    "n_abstain": 3,
+    "exact_match": {
+      "n": 1,
+      "rate": 0.0004
+    },
+    "token_f1_mean": 0.05436538944824947,
+    "token_f1_median": 0.0,
+    "share_f1_eq_1": 0.0004,
+    "share_f1_ge_0_5": 0.0028,
+    "exact_match_task_ids": [
+      "ZOOKEEPER-2251"
+    ],
+    "control": {
+      "n_with_control": 2424,
+      "n_excluded_single_task_project": 76,
+      "exact_match_n": 0,
+      "exact_match_rate": 0.0,
+      "token_f1_mean": 0.05238231786588377,
+      "share_f1_ge_0_5": 0.0008250825082508251
+    },
+    "paired_on_control_subset": {
+      "n": 2424,
+      "f1_mean_true": 0.054329210189901216,
+      "f1_mean_control": 0.05238231786588377,
+      "f1_diff": 0.0019468923240174435,
+      "f1_diff_ci95": [
+        -0.002629663826577659,
+        0.00664397461902349
+      ],
+      "em_true": 1,
+      "em_control": 0
+    },
+    "definitions": {
+      "normalize": "lower + collapse whitespace",
+      "tokens": "regex \\w+ on lowercased text, multiset overlap",
+      "abstain": "answer UNKNOWN -> EM=0, F1=0",
+      "control": "other task, same project, eval set, rng seed 0"
+    },
+    "model": "deepseek-v4-pro"
+  },
+  "E1b_effort_recall": {
+    "n": 2500,
+    "n_abstain": 2451,
+    "abstain_rate": 0.9804,
+    "answered": {
+      "n": 49,
+      "mar_p0": 67150.79142857144,
+      "sa_answer": 0.4049578542508889,
+      "sa_rolling_median": 0.4045019810698479,
+      "sa_e2_noexemplar": -1.1369207319020824,
+      "mdar_answer": 3600.0,
+      "mdar_rolling_median": 6600.0,
+      "n_answer_equals_true": 4,
+      "n_distinct_answer": 1,
+      "task_ids": [
+        "JBLAB-12",
+        "JBBENCH-49",
+        "JBNMAN-258",
+        "JBBENCH-128",
+        "JBLAB-599",
+        "JBPORTAL-591",
+        "JBLAB-709",
+        "JBPORTAL-971",
+        "JBESB-356",
+        "JBAS-4561",
+        "SWF-388",
+        "JBESB-869",
+        "JBPORTAL-1752",
+        "INT-16",
+        "BATCH-264",
+        "INT-106",
+        "INT-125",
+        "JBWS-2018",
+        "INT-279",
+        "JBDS-755",
+        "INT-774",
+        "JBDS-925",
+        "EXOJCR-1048",
+        "EXOJCR-1377",
+        "EXOJCR-1725",
+        "INT-2641",
+        "JBTM-1548",
+        "JIPI-1",
+        "TOOLSDOC-456",
+        "TOOLSDOC-483",
+        "SLIDER-63",
+        "JBEAP-644",
+        "STORM-1347",
+        "JBEAP-3171",
+        "TS-5107",
+        "JBEAP-8837",
+        "AEROGEAR-1968",
+        "JBEAP-14265",
+        "BEAM-3900",
+        "GRIFFIN-123",
+        "IGNITE-8571",
+        "AMBARI-23994",
+        "NETBEANS-905",
+        "BEAM-6601",
+        "MINIFICPP-750",
+        "IGNITE-11471",
+        "IGNITE-11525",
+        "IOTDB-47",
+        "ZOOKEEPER-3331"
+      ]
+    },
+    "abstain_raw_counts": {
+      "0": 2416,
+      "I don’t have access to the INT project’s Jira instance or its logged work data, so I can’t provide the time spent on INT-34.": 1,
+      "I don’t have access to the Jira issue tracker or its logged work data, so I can’t provide the time spent on BATCH-698.": 1,
+      "I don’t have access to the Jira issue tracker or its logged work data, so I can’t provide the time spent on BATCH-818.": 1,
+      "I don’t have access to the Jira issue tracker or its logged work data, so I can’t provide the time spent on EXOJCR-204.": 1,
+      "I don’t have access to the Jira issue tracker or its logged work data, so I can’t provide the time spent in seconds for EXOJCR-205.": 1,
+      "I don’t have access to the PHOENIX project’s Jira instance or its logged work data, so I can’t retrieve the time spent on issue PHOENIX-374.": 1,
+      "I don’t have access to the Jira issue tracker or its logged work data, so I can’t provide the time spent on ACCUMULO-2629.": 1,
+      "I don’t have access to real-time or external Jira data, so I can’t look up the logged time for ACCUMULO-2829.": 1,
+      "I don’t have access to the specific time tracking data for that Jira issue.": 1
+    },
+    "model": "deepseek-v4-pro"
+  },
+  "pending": []
+}
