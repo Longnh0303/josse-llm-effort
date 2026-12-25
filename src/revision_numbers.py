@@ -3,11 +3,11 @@
 Mọi phép tính là chẩn đoán trên dự đoán đã khoá (w, c từ fusion_meta_2500.json).
 Không đổi tham số nào, không chọn cách tính theo kết quả.
 
-  1. dSA Ensemble − Deterministic (đóng góp riêng của LLM): CI, Wilcoxon, Â12   (R1, R2)
-  2. MdAR mọi nhánh                                                              (R3)
-  3. Cluster bootstrap theo project cho Ens−Det, Ens−ATLM                         (R1, R2)
-  4. CI 95% cho SA từng bin của Fig. phân tầng, cả hai tập                        (R2, R3)
-  5. Tập con theo expert_est                                                     (R3 Q4)
+  1. dSA Ensemble − Deterministic (đóng góp riêng của LLM): CI, Wilcoxon, Â12
+  2. MdAR mọi nhánh
+  3. Cluster bootstrap theo project cho Ens−Det, Ens−ATLM
+  4. CI 95% cho SA từng bin của Fig. phân tầng, cả hai tập
+  5. Tập con theo expert_est
 
 Bootstrap giống step3_metrics.py: 10.000 lần, seed 42, MAR_P0 ước lượng lại mỗi lần.
 
@@ -93,13 +93,23 @@ def main():
     args = ap.parse_args()
     d = load(args.predictions, args.n_expected)
     dc = load(args.predictions_cal, args.n_expected)
+    # 25/12/2026: cot pred_ensemble trong CSV calibration la geomean tho 0.5/0.5, c = 1
+    # (run_llm.py ghi truoc khi fusion; fusion.py chi ghi lai file evaluation). Tinh lai
+    # bang w, c da khoa de cung mot uoc luong voi tap evaluation.
+    fm = json.load(open("data/fusion_meta_2500.json"))
+    fuse = lambda x: np.exp(fm["w"] * np.log(x.pred_det.to_numpy(float))
+                            + (1.0 - fm["w"]) * np.log(x.pred_llm.to_numpy(float))
+                            + fm["log_c"])
+    assert np.allclose(fuse(d), d.pred_ensemble.to_numpy(float), rtol=1e-9), \
+        "pred_ensemble cua evaluation khong khop w, c da khoa"
+    dc["pred_ensemble"] = fuse(dc)
     t = d.effort_true.to_numpy(float)
     m0 = mar0(t, np.random.default_rng(SEED))
     res = {"source": args.predictions, "source_cal": args.predictions_cal,
            "n": len(d), "n_boot": N_BOOT, "seed": SEED,
            "run_date": datetime.date.today().isoformat()}
 
-    # ---------- 0. sai số Monte Carlo của MAR_P0 (R4) ----------
+    # ---------- 0. sai số Monte Carlo của MAR_P0 ----------
     r0 = np.random.default_rng(SEED)
     n0 = len(t)
     runs = np.array([np.mean(np.abs(t[r0.integers(0, n0, n0)] - t)) for _ in range(1000)])
@@ -127,8 +137,7 @@ def main():
         print(f"  {name:<22} {obs:+.4f}  CI ({ci[0]:+.4f}, {ci[1]:+.4f})  "
               f"p={pv:.2e}  A12={r['a12']:.3f}")
 
-    # ---------- 1b. Ens − Det khi bỏ c (giữ w) — tách phần do c (R4) ----------
-    fm = json.load(open("data/fusion_meta_2500.json"))
+    # ---------- 1b. Ens − Det khi bỏ c (giữ w) — tách phần do c ----------
     w_ = fm["w"]
     pe_noc = np.exp(w_ * np.log(pdt) + (1.0 - w_) * np.log(d.pred_llm.to_numpy(float)))
     obs_noc = sa_of(pe_noc, t, m0) - sa_of(pdt, t, m0)
