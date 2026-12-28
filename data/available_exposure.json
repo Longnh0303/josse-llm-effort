@@ -1,0 +1,24 @@
+{
+  "eval": {
+    "n_tasks": 2494,
+    "n_exemplars": 24940,
+    "share_exemplars_not_available": 0.4423015236567763,
+    "share_exemplars_not_resolved": 0.42546110665597436,
+    "share_tasks_ge1_not_available": 0.9727345629510826,
+    "share_tasks_ge1_not_resolved": 0.9691259021651965,
+    "share_pool_not_available": 0.08311496312758826,
+    "n_fallback": 10,
+    "n_no_pool": 0
+  },
+  "cal": {
+    "n_tasks": 2498,
+    "n_exemplars": 24980,
+    "share_exemplars_not_available": 0.43915132105684546,
+    "share_exemplars_not_resolved": 0.42193755004003203,
+    "share_tasks_ge1_not_available": 0.9703763010408326,
+    "share_tasks_ge1_not_resolved": 0.9675740592473979,
+    "share_pool_not_available": 0.08461418161351719,
+    "n_fallback": 7,
+    "n_no_pool": 0
+  }
+}
