@@ -30,8 +30,9 @@ Two limits of this setting are measured here:
   - `step3_metrics.py`, `revision_numbers.py`, `extra_metrics.py`, `paired_llm.py`,
     `subsample_power.py`, `w_stability.py`, `det_sensitivity.py`, `section6_numbers.py`, `error_correlation.py`,
     `stratified_coldstart.py`, `prompt_sensitivity.py`, `tune_validation.py`,
-    `diagnose_knn.py`, `protocol_checks.py`: standardized accuracy, bootstrap and project-level intervals,
-    sensitivity analyses.
+    `diagnose_knn.py`, `protocol_checks.py`, `recall_multi.py`: standardized accuracy, bootstrap and project-level intervals,
+    sensitivity analyses, and the recall probe (title and logged effort asked from the issue key)
+    on DeepSeek, Claude and Gemini.
 - `data/`: per-task predictions (`predictions_*.csv`), run metadata with model, token counts
   and dates (`run_meta_*.json`), and every computed metric (`*.json`).
 

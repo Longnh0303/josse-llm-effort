@@ -88,9 +88,11 @@ def target_text(df, t):
 
 
 # ------------------------------------------------------------------ prompts
-def build_prompts(split, prompt):
+def build_prompts(split, prompt, history="created"):
     """(ids, prompts, titles) cho 2,500 task của split. Retrieval y hệt
-    run_three_model.build_eval_prompts; split 'cal' = for_split('val')."""
+    run_three_model.build_eval_prompts; split 'cal' = for_split('val').
+    history='available': exemplar chi lay tu issue da biet effort luc
+    tao task, doi chieu voi data/available_det_<split>.csv."""
     df = pd.read_parquet(os.path.join(ROOT, "data/working_set.parquet"))
     sp = "test" if split == "eval" else "val"
     idx, excluded = split_mod.for_split(sp, N_EVAL, len(df))
@@ -101,15 +103,25 @@ def build_prompts(split, prompt):
         ts = df.timestamp.to_numpy()
         nz = np.flatnonzero(~excluded)
         lam = np.log(2) / R.HALF_LIFE
+        if history == "available":
+            wl = pd.read_parquet(os.path.join(ROOT, "data/worklog.parquet"))
+            assert (wl.task_id.to_numpy() == df.task_id.to_numpy()).all()
+            av = wl.available.to_numpy()
+            eff, knn = df.effort_true.to_numpy(float), []
     for t in idx:
         ids.append(df.task_id.iat[t])
         titles.append(title_of(df, t))
         if prompt == "main":
             pool = nz[ts[nz] < ts[t]]
+            if history == "available":
+                pool = pool[av[pool] <= ts[t]]
             score = (emb[pool] @ emb[t]) * np.exp(
                 -lam * ((ts[t] - ts[pool]) / np.timedelta64(1, "D")))
             k = min(R.TOP_K, len(pool))
             top = pool[np.argpartition(-score, k - 1)[:k]]
+            if history == "available":
+                assert len(top) and (av[top] <= ts[t]).all() and (ts[top] < ts[t]).all()
+                knn.append(np.median(eff[top if len(pool) >= 30 else pool]))
             prompts.append(R.build_prompt(df, t, top))
         elif prompt == "noexemplar":
             prompts.append(PROMPT_NOEX.format(target=target_text(df, t)))
@@ -122,6 +134,10 @@ def build_prompts(split, prompt):
                                                 title=title_of(df, t)))
         else:
             raise ValueError(prompt)
+    if need_retrieval and history == "available":
+        ref = pd.read_csv(os.path.join(ROOT, f"data/available_det_{split}.csv"))
+        assert list(ref.task_id) == ids and np.array_equal(ref.pred_knn, knn), \
+            "exemplar khong khop nhanh tat dinh — DUNG LAI"
     base = os.path.join(ROOT, "data/predictions_2500.csv" if split == "eval"
                         else "data/predictions_cal_2500.csv")
     order = pd.read_csv(base, usecols=["task_id"]).task_id.tolist()
@@ -154,8 +170,8 @@ def caller_for(provider, prompt, thinking):
     if provider == "DEEPSEEK" and (thinking or prompt == "title_recall"):
         mt = MAX_TOKENS_THINK if thinking else MAX_TOKENS_TITLE
         return lambda m, k, p: call_deepseek_ext(m, k, p, mt, thinking)
-    if prompt == "title_recall":
-        raise SystemExit("title_recall chi khai bao cho DEEPSEEK (SPEC 09 E1a)")
+    if prompt == "title_recall":              # cung tran token voi DeepSeek
+        R.MAX_TOKENS = MAX_TOKENS_TITLE
     return PP.CALLERS[provider]
 
 
@@ -170,7 +186,8 @@ def interpret(prompt, raw):
     """(value, abstain, err) theo quy tắc khai báo ở SPEC 09 'Quyết định sau E0'.
 
     main / noexemplar : parser run_llm; lỗi -> err (n_err phải = 0).
-    effort_recall     : đơn vị thời gian -> err; không có số dương -> abstain.
+    effort_recall     : câu trả lời phải BẮT ĐẦU bằng số; kèm đơn vị thời gian -> err;
+                        không phải số dương -> abstain.
     title_recall      : 'UNKNOWN' hoặc rỗng -> abstain; còn lại giữ dòng đầu.
     """
     t = (raw or "").strip()
@@ -180,13 +197,13 @@ def interpret(prompt, raw):
             return None, True, None
         return line, False, None
     if prompt == "effort_recall":
+        m = R.FIRST_NUM.match(t)              # chi nhan so o DAU cau tra loi
+        if m is None:                         # cau chu (vd tu choi co nhac ma issue)
+            return None, True, None
         if R.TIME_WORDS.search(t):
             return None, False, {"kind": "parse", "detail": f"don vi thoi gian: {t!r}"}
-        m = R.FIRST_NUM.search(t)
-        v = float(m.group(0).replace(",", "")) if m else None
-        if v is None or v <= 0:
-            return None, True, None
-        return v, False, None
+        v = float(m.group(0).replace(",", ""))
+        return (v, False, None) if v > 0 else (None, True, None)
     try:
         return float(R.parse_estimate(t)), False, None
     except R.ParseError as e:
@@ -237,6 +254,10 @@ def run_full(args):
         sys.exit("E5 da bo (SPEC 09, quyet dinh sau E0)")
 
     slug = re.sub(r"[^A-Za-z0-9.]+", "-", model).strip("-").lower()
+    if args.history == "available":
+        if args.prompt != "main":
+            sys.exit("--history available chi dung voi --prompt main")
+        slug += "-avail"
     if args.tag:
         slug += f"-{args.tag}"
     stem = f"{slug}_{args.prompt}_{args.split}2500"
@@ -245,7 +266,11 @@ def run_full(args):
     out_csv = os.path.join(ROOT, f"data/predictions_2500_{slug}_{args.prompt}{sfx}.csv")
     meta_path = os.path.join(ROOT, f"data/run_meta_{stem}.json")
 
-    ids, prompts, titles = build_prompts(args.split, args.prompt)
+    ids, prompts, titles = build_prompts(args.split, args.prompt, args.history)
+    if args.dry:
+        print(f"DRY {p} {args.prompt} {args.split} history={args.history}: "
+              f"{len(prompts):,} prompt, tong {sum(map(len, prompts)):,} ky tu — KHONG goi API")
+        return
     if args.smoke:
         ids, prompts, titles = ids[:args.smoke], prompts[:args.smoke], titles[:args.smoke]
         print(f"SMOKE: {len(ids)} task — KHONG dung lam ket qua", flush=True)
@@ -304,6 +329,10 @@ def run_full(args):
                        keep_default_na=False, na_values=[""])
     if args.smoke:
         base = base.head(args.smoke).reset_index(drop=True)
+    if args.history == "available":            # thay nhanh tat dinh tuong ung
+        det = pd.read_csv(os.path.join(ROOT, f"data/available_det_{args.split}.csv"))
+        for c in ("pred_atlm", "pred_knn", "pred_det"):
+            base[c] = det[c].to_numpy()[:len(base)]
     if args.prompt in ("main", "noexemplar"):
         out = base.drop(columns=[c for c in ("pred_ensemble", "pred_ensemble_raw")
                                  if c in base]).copy()
@@ -325,6 +354,7 @@ def run_full(args):
     json.dump({
         "spec": "additional-runs", "experiment_prompt": args.prompt,
         "split": "evaluation" if args.split == "eval" else "calibration",
+        "history": args.history,
         "n_eval": N_EVAL, "n": n_total, "smoke": args.smoke or None,
         "provider": p, "llm_model": model, "tag": args.tag or None,
         "prompt_template": {"main": R.PROMPT, "noexemplar": PROMPT_NOEX,
@@ -419,6 +449,9 @@ def main():
     ap.add_argument("--prompt", choices=PROMPTS, default="main")
     ap.add_argument("--split", choices=["eval", "cal"], default="eval")
     ap.add_argument("--thinking", action="store_true", help="E5 — da bo")
+    ap.add_argument("--history", choices=["created", "available"], default="created",
+                    help="available = chi issue da biet effort luc tao task")
+    ap.add_argument("--dry", action="store_true", help="dung va kiem prompt, KHONG goi API")
     ap.add_argument("--tag", default="", help="vd 'run2' cho E4")
     ap.add_argument("--smoke", type=int, default=0, help="N task dau, KHONG phai ket qua")
     args = ap.parse_args()
