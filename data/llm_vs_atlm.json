@@ -1,5 +1,5 @@
 {
-  "note": "LLM-only minus ATLM tren eval 2500; bootstrap 10000 seed 42, MAR_P0 uoc lai moi lan; cluster theo project. Tinh 21/12/2026 sau khi co so Claude. Gemini them 21/12/2026.",
+  "note": "LLM alone minus ATLM on the evaluation sample; 10,000 bootstrap resamples, seed 42, MAR_P0 re-estimated in each; clusters are projects. Computed 21 December 2026, after the Claude results were known; Gemini added the same day.",
   "runs": {
     "claude-sonnet-5": {
       "sa_llm": 0.4919097792209767,

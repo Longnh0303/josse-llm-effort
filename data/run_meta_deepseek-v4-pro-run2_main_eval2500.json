@@ -24,7 +24,7 @@
   "valid": true,
   "tokens_in": 4431673,
   "tokens_out": 4866,
-  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (2026-12-02); peak 01-04 & 06-10 UTC Mon-Fri; anh xa cot flash/pro suy tu thu tu cot",
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (2026-12-02); peak 01-04 & 06-10 UTC Mon-Fri; flash/pro columns mapped by column order",
   "run_date": "2026-12-02T21:07:34",
   "run_date_utc": "2026-12-02T14:07:34+00:00"
 }

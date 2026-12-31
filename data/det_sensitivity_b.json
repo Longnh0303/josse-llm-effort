@@ -13,7 +13,7 @@
     9
   ],
   "n": 2500,
-  "rng": "default_rng(s).choice(21644, 2500, replace=False); pool = khong thuoc evaluation",
+  "rng": "default_rng(s).choice(21644, 2500, replace=False); pool = issues outside the evaluation sample",
   "per_seed": {
     "0": {
       "mar_p0": 23178.503424000002,

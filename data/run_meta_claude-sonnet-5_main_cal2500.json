@@ -16,7 +16,7 @@
   "half_life_days": 180.0,
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
   "reasoning_off": "thinking={\"type\": \"disabled\"}",
-  "temperature": "KHONG DAT DUOC",
+  "temperature": "not accepted by the API",
   "max_tokens": 64,
   "n_workers": 1,
   "n_err": 0,
@@ -24,7 +24,7 @@
   "valid": true,
   "tokens_in": 7138107,
   "tokens_out": 9921,
-  "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing (2026-12-02); trang khong in model ID",
+  "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing (2026-12-02); page does not print the model ID",
   "run_date": "2026-12-21T14:40:14",
   "run_date_utc": "2026-12-21T07:40:14+00:00"
 }

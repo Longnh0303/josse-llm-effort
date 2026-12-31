@@ -1,5 +1,5 @@
 {
-  "source": "data/predictions_2500.csv (w, c da khoa tu data/fusion_meta_2500.json)",
+  "source": "data/predictions_2500.csv (w, c fixed in data/fusion_meta_2500.json)",
   "n_subsamples": 2000,
   "subsample_size": 400,
   "seed": 1,

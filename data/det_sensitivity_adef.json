@@ -1,5 +1,5 @@
 {
-  "spec": "09 E6a/E6d/E6e/E6f",
+  "spec": "deterministic-sensitivity: k, h, text length, alpha",
   "run_date": "2026-12-03T09:19:36",
   "n": 2500,
   "seed_boot": 42,
@@ -7,7 +7,7 @@
   "mar_p0_eval": 26670.743592,
   "sa_atlm": 0.45262053452814544,
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
-  "pred_llm_source": "data/predictions_2500.csv + predictions_cal_2500.csv (luot 12/09, giu nguyen)",
+  "pred_llm_source": "data/predictions_2500.csv + predictions_cal_2500.csv (main run, unchanged)",
   "fallback_pool_lt_30": {
     "eval": 6,
     "cal": 2

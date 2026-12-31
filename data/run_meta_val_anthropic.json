@@ -1,5 +1,5 @@
 {
-  "spec": "05-cross-provider Buoc 1",
+  "spec": "validation-runs",
   "split": "validation",
   "provider": "ANTHROPIC",
   "llm_model": "claude-sonnet-5",
@@ -14,7 +14,7 @@
   "knn_aggregator": "median",
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
   "reasoning_off": "thinking={\"type\": \"disabled\"}",
-  "temperature": "KHONG DAT DUOC (da go khoi API)",
+  "temperature": "not accepted by the API",
   "max_tokens": 64,
   "n_workers": 1,
   "tokens_in": 1141111,

@@ -1,5 +1,5 @@
 {
-  "spec": "05-cross-provider Buoc 1",
+  "spec": "validation-runs",
   "split": "validation",
   "provider": "DEEPSEEK",
   "llm_model": "deepseek-v4-pro",

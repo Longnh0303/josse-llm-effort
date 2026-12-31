@@ -1,5 +1,5 @@
 {
-  "note": "SA(ens_A) - SA(ens_B) = dong gop A - dong gop B; hau kiem",
+  "note": "SA(ens_A) - SA(ens_B) = contribution of A minus contribution of B; post hoc",
   "run_date": "2026-12-25",
   "n": 2500,
   "n_boot": 10000,

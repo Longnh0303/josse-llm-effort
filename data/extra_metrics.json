@@ -6,7 +6,7 @@
   "seed": 42,
   "mar_p0_eval": 26670.743592,
   "check_1209": {
-    "note": "chi de kiem tra ma; so cua luot 12/09, KHONG phai ket qua moi",
+    "note": "code check on the main run, not a new result",
     "w": 0.7,
     "c": 0.9525411831941542,
     "sa_llm": 0.3336000423576042,
@@ -100,7 +100,7 @@
           "0.95": 0.8080466277180783,
           "1.0": 0.819592040754343
         },
-        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+        "source": "fitted on the calibration predictions of this run"
       },
       "model": "deepseek-v4-pro",
       "run_date": {
@@ -175,7 +175,7 @@
           "0.95": 0.8116691194712161,
           "1.0": 0.819592040754343
         },
-        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+        "source": "fitted on the calibration predictions of this run"
       },
       "model": "gpt-4.1",
       "run_date": {
@@ -250,7 +250,7 @@
           "0.95": 0.8108949611038666,
           "1.0": 0.819592040754343
         },
-        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+        "source": "fitted on the calibration predictions of this run"
       },
       "model": "claude-sonnet-5",
       "run_date": {
@@ -325,7 +325,7 @@
           "0.95": 0.8112888023463345,
           "1.0": 0.819592040754343
         },
-        "source": "fit tren calibration cua chinh lan chay nay (thu tuc fusion.py)"
+        "source": "fitted on the calibration predictions of this run"
       },
       "model": "gemini-3.6-flash",
       "run_date": {
@@ -376,7 +376,7 @@
         "w": 0.7,
         "log_c": -0.048621935966727814,
         "c": 0.9525411831941542,
-        "source": "data/fusion_meta_2500.json (khoa, khong co cal luot 2)"
+        "source": "data/fusion_meta_2500.json (fixed, taken from the main run)"
       },
       "model": "deepseek-v4-pro",
       "run_date": {
