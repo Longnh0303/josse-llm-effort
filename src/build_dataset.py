@@ -107,7 +107,9 @@ def main():
     df.to_parquet(OUT, index=False)
     print(f"\nDa ghi {OUT}: {len(df):,} dong x {len(df.columns)} cot")
     print(f"  khoang thoi gian : {df.timestamp.min():%Y-%m-%d} -> {df.timestamp.max():%Y-%m-%d}")
-    print(f"  co expert_est    : {df.expert_est.notna().sum():,}")
+    ee = df[df.expert_est.notna()]
+    print(f"  co expert_est    : {len(ee):,}, trong do bang effort_true: "
+          f"{(ee.expert_est == ee.effort_true).mean():.1%}")
     print(f"  n_metadata_fields: {df.n_metadata_fields.value_counts().sort_index().to_dict()}")
     print(f"  effort_true      : min={df.effort_true.min():,.0f} "
           f"median={df.effort_true.median():,.0f} max={df.effort_true.max():,.0f}")

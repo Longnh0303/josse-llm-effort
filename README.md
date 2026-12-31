@@ -2,7 +2,7 @@
 
 Experiments on estimating logged software effort (in seconds) on the JOSSE dataset by
 fusing a deterministic estimator (ATLM + k-nearest-neighbour retrieval) with a single
-in-context LLM call, under a past-only protocol: every exemplar and every regression fit
+in-context LLM call, under a creation-time protocol: every exemplar and every regression fit
 for a task uses only issues created before that task.
 
 Two limits of this setting are measured here:
